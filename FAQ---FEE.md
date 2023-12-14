@@ -6,7 +6,7 @@ This is indeed a legacy from Youtube. Some old users are publishing directly as 
 
 ### Why does the scraper fails to find my user / channel while I tested both types?
 
-On some occasion, Youtube API refuses the nice-looking user / channel. For instance for Madrasa channel, we cannot use `Madrasa` as an ID, Youtube refuses it. In these situations, the solution is to use the technical ID which is hidden behind the nice-looking `Madrasa`. You should open the channel on your browser, open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID.
+On some occasion, Youtube API refuses the nice-looking user / channel. For instance for [Madrasa channel](https://www.youtube.com/@Madrasa), we cannot use `Madrasa` as ID in scraper configuration, Youtube refuses it. In these situations, the solution is to use the technical ID which is hidden behind the nice-looking `Madrasa`. You should open the channel on your browser, open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as ID in the scraper/recipe configuration.
 
 ### ERROR:Invalid channelId `xxx`: Not Found
 
