@@ -36,7 +36,7 @@ Usage column explains if the flag should be set only in Single mode, only in Pla
 |----|----|
 | `Optimization Cache URL` | This is very important, please ensure that proper bucket is used to not mess with data storage |
 | `API Key` | This is the technical identifier used to query Youtube API. Use proper API key, new key has to be created by dev tech. Very important as well to use proper value here to not mess with other recipes |
-| `Youtube ID(s)` | If `Type` is set to `channel`, this flag holds a single ID of the user or channel or handle. It could be either the displayed name found in the URL (e.g. `Madrasa` with or without leading `@`) or the technical ID. <br/> If `Type` is set to `playlist`, this flag must contains the ID of one to multiple playlists, separated by a comma. All videos of all selected playlists will be archived in a single ZIM file |
+| `Youtube ID(s)` | If `Type` is set to `channel`, this flag holds a single ID of the user or channel or handle. It could be either the displayed name found in the URL (e.g. `Madrasa` with or without leading `@`) or the [technical ID](https://github.com/openzim/youtube/wiki/FAQ---FEE#how-do-i-find-a-channel--user--handle-technical-id). <br/> If `Type` is set to `playlist`, this flag must contains the ID of one to multiple playlists, separated by a comma. All videos of all selected playlists will be archived in a single ZIM file |
 | `Language` | |
 | `Content Creator` | |
 | `ZIM Tags` | |
