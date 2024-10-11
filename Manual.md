@@ -79,3 +79,33 @@ You activate the playlists mode by setting the `--indiv-playlists` flag.
 | `Playlists ZIM Filename` | Not mandatory, if not provided it will be automatically computed based on the `Playlists Name` parameter. |
 | `Playlists title` |  |
 | `Playlists description` | |
+
+Some remarks:
+- `--playlists-title` and `--playlists-description` allows you to dynamically customize them via some playlist-related variables:
+  - `{title}`: the playlist title
+  - `{description}`: the playlist description
+  - `{slug}`: slugified version of the playlist title
+  - `{playlist_id}`: playlist ID on youtube
+  - `{creator_id}`: playlist's owner channel/user ID.
+  - `{creator_name}`: playlist's owner channel/user name.
+- You can omit them and `youtube2zim` will auto-generate those.
+- you **must specify `--playlists-name`** (supports variables listed above).
+- `--playlists-name` is used to set the `Name` metadata of the ZIM (should be unique) and if not set separately, the output file name for the ZIM.
+- `--metadata-from` allows to specify a path or URL to a JSON file specifying custom static metadata for individual playlists. 
+
+JSON `--metadata-from` format:
+
+``` json
+{
+    "<playlist-id>": {
+        "name": "",
+        "zim-file": "",
+        "title": "",
+        "description": "",
+        "tags": "",
+        "creator": "",
+        "profile": "",
+        "banner": ""
+    }
+}
+```
