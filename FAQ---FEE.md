@@ -1,29 +1,27 @@
 (Frequently Asked Question / Frequently Encountered Errors)
 
-### What is the difference between a user and a channel
+### What is the difference between a channel / user / handle
 
-This is indeed a legacy from Youtube. Some old users are publishing directly as a user, while more recents ones are forced to use a channel. At least this is what we get from Youtube when requesting information. As far as we know, there is no way in Youtube UI / HTML code to find whether we are dealing with a channel or a user, so you have to try a first type, and if it fails use the second type.
+This is a obscure legacy from Youtube (or at least we did not found proper documentation yet). When the URL you use in your browser is `https://www.youtube.com/Madrasa`, then the "channel / user / handle" is `Madrasa`. It is unclear why Youtube makes a distinction between these three terms at the API level and in some other places. Since Sept-Oct 2024 (3.2.0), the scraper hides this complexity and you only pass the `--channel xxxx` setting, and the scraper automatically look for `xxxx` as handle, if it fails as channel, and if it fails as a user.
 
-### Why does the scraper fails to find my user / channel while I tested both types?
+### ERROR:Impossible to find `xxx`, check for typos
 
-On some occasion, Youtube API refuses the nice-looking user / channel. For instance for [Madrasa channel](https://www.youtube.com/@Madrasa), we cannot use `Madrasa` as ID in scraper configuration, Youtube refuses it. In these situations, the solution is to use the technical ID which is hidden behind the nice-looking `Madrasa`. You should open the channel on your browser, open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as ID in the scraper/recipe configuration.
+- Are you sure the ID you provided has no typo?
+- If you use the nice looking channel / user / handle from the URL, try to find the technical ID in the HTML page and use this value instead (see below)
 
-### ERROR:Invalid channelId `xxx`: Not Found
+### Why does the scraper fails to find my channel / user / handle ?
 
-- Are you sure the ID you provided is not the one of a user? If it is a user, fix the `Type`. 
-- If you use the nice looking channel name, try to find the technical ID in the HTML page and use this value instead.
-
-### ERROR:Invalid username `xxx`: Not Found
-
-- Are you sure the ID you provided is not the one of a channel? If it is a channel, fix the `Type`. 
+On some rare occasion, Youtube API refuses the nice-looking channel / user / handle. Since the introduction of handle in Sept-Oct 2024 (3.2.0) in the scraper, this should become very rare. In these rare situations, a potential solution is to use the technical ID which is hidden behind the nice-looking `Madrasa`. You should open the channel on your browser, open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as ID in the scraper/recipe configuration.
 
 ### What is the profile and banner images and where do they come from?
 
 Profile and banner images are used as page headers when viewing list of videos.
 
-![image](https://github.com/openzim/youtube/assets/7102089/38756d7b-e8d6-48f6-9d1f-03074945e56e)
+![image](https://github.com/user-attachments/assets/01d6eb56-f613-414d-96be-8d668a7edc07)
 
-When they are not provided in scraper configuration, the profile is automatically fetched from Youtube. The banner is not automatically fetched anymore for now, see https://github.com/openzim/youtube/issues/342
+When they are not provided in scraper configuration, the profile is automatically fetched from Youtube. 
+
+**The banner is not automatically fetched anymore for now**, see https://github.com/openzim/youtube/issues/342
 
 When the ID is a channel or user, the profile image is fetched from this channel/user.
 
