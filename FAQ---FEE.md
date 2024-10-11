@@ -11,7 +11,11 @@ This is a obscure legacy from Youtube (or at least we did not found proper docum
 
 ### Why does the scraper fails to find my channel / user / handle ?
 
-On some rare occasion, Youtube API refuses the nice-looking channel / user / handle. Since the introduction of handle in Sept-Oct 2024 (3.2.0) in the scraper, this should become very rare. In these rare situations, a potential solution is to use the technical ID which is hidden behind the nice-looking `Madrasa`. You should open the channel on your browser, open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as ID in the scraper/recipe configuration.
+This is obscure. On some rare occasion, Youtube API refuses the nice-looking channel / user / handle from the URL. Since the introduction of handle in Sept-Oct 2024 (3.2.0) in the scraper, this should become very rare. In these rare situations, a potential solution is to use the technical ID which is hidden behind the nice-looking thing. See below.
+
+### How do I find a channel / user / handle technical ID
+
+Open the channel on your browser (e.g. https://www.youtube.com/Madrasa), open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as `Youtube ID` in the scraper/recipe configuration.
 
 ### What is the profile and banner images and where do they come from?
 
