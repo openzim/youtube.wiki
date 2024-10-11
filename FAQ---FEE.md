@@ -23,8 +23,8 @@ Profile and banner images are used as page headers when viewing list of videos.
 
 ![image](https://github.com/openzim/youtube/assets/7102089/38756d7b-e8d6-48f6-9d1f-03074945e56e)
 
-When they are not provided in scraper configuration, these images are automatically fetched from Youtube.
+When they are not provided in scraper configuration, the profile is automatically fetched from Youtube. The banner is not automatically fetched anymore for now, see https://github.com/openzim/youtube/issues/342
 
-When the ID is a channel or user, the profile and banner images are fetched from this channel/user.
+When the ID is a channel or user, the profile image is fetched from this channel/user.
 
-When the ID is a playlist or list of playlist,  the profile and banner images are fetched from the channel/user of the first playlist.
+When the ID is a playlist or list of playlist, the profile image is fetched from the channel/user of the first playlist.
