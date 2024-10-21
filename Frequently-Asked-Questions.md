@@ -17,6 +17,10 @@ This is obscure. On some rare occasion, Youtube API refuses the nice-looking cha
 
 Open the channel on your browser (e.g. https://www.youtube.com/Madrasa), open the page source code and search for the ID in something like `<meta itemprop="identifier" content="UCq0wtwcAmYtS3VUCgh1BWAg">`. Content value (`UCq0wtwcAmYtS3VUCgh1BWAg` here) is our technical ID, to be used as `Youtube ID` in the scraper/recipe configuration.
 
+### How do I find a playlist ID?
+
+The playlist ID is the `list` parameter in Youtube URL, when you're playing a playlist (or more exactly, a video from a playlist). E.g. when your URL is `https://www.youtube.com/watch?v=1AxptnwZ1V4&list=PLsRNoUx8w3rNyeKk_xNnclpAqrWQztioB&index=1&pp=iAQB`, the playlist ID is `PLsRNoUx8w3rNyeKk_xNnclpAqrWQztioB`.
+
 ### What is the profile and banner images and where do they come from?
 
 Profile and banner images are used as page headers when viewing list of videos.
