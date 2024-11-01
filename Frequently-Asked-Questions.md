@@ -4,7 +4,7 @@
 
 This is a obscure legacy from Youtube (or at least we did not found proper documentation yet). When the URL you use in your browser is `https://www.youtube.com/Madrasa`, then the "channel / user / handle" is `Madrasa`. It is unclear why Youtube makes a distinction between these three terms at the API level and in some other places. Since Sept-Oct 2024 (3.2.0), the scraper hides this complexity and you only pass the `--channel xxxx` setting, and the scraper automatically look for `xxxx` as handle, if it fails as channel, and if it fails as a user.
 
-### ERROR:Impossible to find `xxx`, check for typos
+### ERROR:Invalid channel ID `xxx`: Not Found
 
 - Are you sure the ID you provided has no typo?
 - If you use the nice looking channel / user / handle from the URL, try to find the technical ID in the HTML page and use this value instead (see below)
